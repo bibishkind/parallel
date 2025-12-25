@@ -42,7 +42,8 @@ int main(int argc, char** argv) {
 
         // Процесс 0 нового коммуникатора получает сообщение
         if (newrank == 0) {
-            strcpy_s(message, 100, "A");
+            char message[100];
+            strcpy(message, "A");
         }
 
         // Рассылка сообщения внутри нового коммуникатора

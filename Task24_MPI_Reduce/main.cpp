@@ -14,7 +14,7 @@ int main(int argc, char** argv) {
     // Процесс 0 вводит параметр N
     if (rank == 0) {
         printf("Enter N (precision): ");
-        scanf_s("%lld", &N);
+        scanf("%lld", &N);
     }
 
     // Широковещательная рассылка N

@@ -18,7 +18,7 @@ int main(int argc, char** argv) {
         // Родительский процесс
         int n;
         printf("Enter number of child processes to spawn: ");
-        scanf_s("%d", &n);
+        scanf("%d", &n);
         
         printf("I am %d process from %d processes! My parent is none.\n", rank, size);
         
@@ -31,7 +31,7 @@ int main(int argc, char** argv) {
         // Отправка сообщения дочерним процессам
         for (int i = 0; i < n; i++) {
             char msg[100];
-            sprintf_s(msg, 100, "Hello from parent %d", rank);
+            sprintf(msg, "Hello from parent %d", rank);
             MPI_Send(msg, 100, MPI_CHAR, i, 0, inter_comm);
         }
         

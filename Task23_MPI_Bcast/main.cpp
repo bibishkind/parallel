@@ -15,9 +15,9 @@ int main(int argc, char** argv) {
     // Процесс 0 вводит данные
     if (rank == 0) {
         printf("Enter string length (1 <= n <= 100): ");
-        scanf_s("%d", &n);
+        scanf("%d", &n);
         printf("Enter string: ");
-        scanf_s("%s", buf, 100);
+        scanf("%s", buf, 100);
     }
 
     // Широковещательная рассылка длины строки

@@ -14,7 +14,7 @@ int main(int argc, char** argv) {
     // Процесс 0 вводит размер матриц
     if (rank == 0) {
         printf("Enter matrix size n (1 <= n <= 10, n^2 divisible by number of processes): ");
-        scanf_s("%d", &n);
+        scanf("%d", &n);
     }
     
     // Широковещательная рассылка размера матриц

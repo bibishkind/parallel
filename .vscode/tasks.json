@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build current file (OpenMP)",
+      "type": "shell",
+      "command": "/opt/homebrew/opt/llvm/bin/clang++",
+      "args": [
+        "${file}",
+        "-std=c++17",
+        "-Xpreprocessor",
+        "-fopenmp",
+        "-lomp",
+        "-I/opt/homebrew/opt/llvm/include",
+        "-L/opt/homebrew/opt/llvm/lib",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "build current file (MPI)",
+      "type": "shell",
+      "command": "mpic++",
+      "args": [
+        "${file}",
+        "-std=c++17",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}_mpi"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    }
+  ]
+}

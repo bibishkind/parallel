@@ -3,7 +3,8 @@
 
 #include <iostream>
 #include <omp.h>
-#include <Windows.h>
+#include <thread>
+#include <chrono>
 
 int main() {
     int k;
@@ -31,7 +32,7 @@ int main() {
     #pragma omp parallel shared(rank)
     {
         rank = omp_get_thread_num();
-        Sleep(100); // Имитация длительных вычислений
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
         std::cout << "I am " << rank << " thread." << std::endl;
     }
 
@@ -41,7 +42,7 @@ int main() {
     #pragma omp parallel private(rank)
     {
         rank = omp_get_thread_num();
-        Sleep(100); // Имитация длительных вычислений
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
         std::cout << "I am " << rank << " thread." << std::endl;
     }
 
